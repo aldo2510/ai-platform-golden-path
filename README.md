@@ -1,122 +1,122 @@
-# AI Platform Golden Path — Customer API Template
+# Golden Path de plataforma de IA — Plantilla de API de clientes
 
-A reusable **Golden Path** for bootstrapping a small REST microservice with consistent engineering practices. This repository is designed for a hands-on Platform Engineering / AI-assisted development lab: developers start from a working service, receive repeatable CI and static analysis, use repository-specific Copilot guidance, and measure the experience with Developer Experience (DevEx) indicators.
+Este repositorio ofrece un **Golden Path** reutilizable para crear un microservicio REST con prácticas de ingeniería consistentes. Está diseñado para un laboratorio práctico de Platform Engineering y desarrollo asistido por IA: los desarrolladores parten de un servicio funcional, ejecutan controles repetibles de integración continua y análisis estático, usan instrucciones de GitHub Copilot específicas del repositorio y miden la experiencia con indicadores de experiencia del desarrollador (DevEx).
 
-> **Status and scope:** educational starter, not a production-ready platform. The API uses in-memory sample data. Review security controls, pin GitHub Actions to full commit SHAs, add ownership and repository rulesets, and implement authentication, persistence, observability, and deployment before production use.
+> **Estado y alcance:** es una plantilla educativa inicial, no una plataforma lista para producción. La API utiliza datos de ejemplo en memoria. Antes de usarla en producción, revisa los controles de seguridad, fija las acciones de GitHub a SHA completos de confirmación e incorpora responsables, reglas del repositorio, autenticación, persistencia, observabilidad y despliegue.
 
-## What this template provides
+## ¿Qué incluye esta plantilla?
 
-### 1. Sample REST API
+### 1. API REST de ejemplo
 
-The service is implemented with **Node.js 22+, TypeScript (strict mode), and Express**.
+El servicio utiliza **Node.js 22 o superior, TypeScript en modo estricto y Express**.
 
-| Endpoint | Purpose | Example response |
+| Endpoint | Propósito | Ejemplo de respuesta |
 |---|---|---|
-| `GET /health` | Basic application health endpoint | `{"status":"ok","service":"customer-api"}` |
-| `GET /customers` | Returns two example customers from in-memory data | `{"data":[...]}` |
-| Any unknown route | Consistent not-found response | `{"error":{"code":"NOT_FOUND","message":"Resource not found"}}` |
+| `GET /health` | Consulta básica del estado de la aplicación | `{"status":"ok","service":"customer-api"}` |
+| `GET /customers` | Devuelve dos clientes de ejemplo guardados en memoria | `{"data":[...]}` |
+| Cualquier ruta desconocida | Devuelve una respuesta uniforme de recurso no encontrado | `{"error":{"code":"NOT_FOUND","message":"Resource not found"}}` |
 
-The data is illustrative only and resets whenever the process restarts. There is no database, authentication, authorization, input-writing endpoint, rate limiting, or production readiness probe.
+Los datos son ilustrativos y se reinician cuando el proceso vuelve a iniciarse. No se incluyen base de datos, autenticación, autorización, escritura de datos mediante la API, limitación de solicitudes ni comprobaciones de disponibilidad listas para producción.
 
-### 2. Automated quality checks
+### 2. Controles de calidad automatizados
 
-- **Vitest** runs the automated test suite.
-- **Supertest** exercises HTTP endpoints without requiring a separately running server.
-- Tests cover the health endpoint, the customer list, and unknown routes.
-- **TypeScript** compiles the application with strict checks.
+- **Vitest** ejecuta las pruebas automatizadas.
+- **Supertest** prueba los endpoints HTTP sin necesidad de iniciar un servidor por separado.
+- Las pruebas cubren el endpoint de salud, la lista de clientes y las rutas desconocidas.
+- **TypeScript** compila la aplicación con verificaciones estrictas.
 
-Useful commands:
+Comandos útiles:
 
 ```bash
-npm install        # install dependencies
-npm test           # run tests once
-npm run test:watch # run tests in watch mode
-npm run build      # compile TypeScript into dist/
-npm start          # run the compiled service
-npm run dev        # run in development mode with reload
+npm install        # instalar dependencias
+npm test           # ejecutar las pruebas una vez
+npm run test:watch # ejecutar las pruebas en modo de observación
+npm run build      # compilar TypeScript en dist/
+npm start          # iniciar el servicio compilado
+npm run dev        # iniciar el entorno de desarrollo con recarga
 ```
 
-### 3. GitHub Actions CI
+### 3. Integración continua con GitHub Actions
 
-Workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+Flujo de trabajo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
-Runs on pushes to `main`, pull requests, and manual dispatch. It checks out the repository, sets up Node.js 22, installs dependencies, runs tests, and builds the application. The workflow uses read-only repository permissions and cancels redundant runs for the same ref.
+Se ejecuta al enviar cambios a `main`, al abrir o actualizar solicitudes de cambios (*pull requests*) y de forma manual. Prepara el repositorio, configura Node.js 22, instala dependencias, ejecuta pruebas y compila la aplicación. El flujo utiliza permisos de solo lectura para el repositorio y cancela ejecuciones redundantes de la misma referencia.
 
-### 4. CodeQL static analysis
+### 4. Análisis estático con CodeQL
 
-Workflow: [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+Flujo de trabajo: [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 
-Runs on pushes to `main`, pull requests, a weekly schedule, and manual dispatch. It analyzes JavaScript/TypeScript with GitHub CodeQL. Availability and results depend on repository settings, permissions, and GitHub plan/organization policies. A successful CodeQL run is one security signal, not a guarantee that the application is secure.
+Analiza JavaScript y TypeScript al enviar cambios a `main`, en solicitudes de cambios, semanalmente y de forma manual. La disponibilidad y los resultados dependen de la configuración del repositorio, los permisos y las políticas del plan o de la organización de GitHub. Un análisis correcto es una señal de seguridad, no una garantía de que la aplicación sea segura.
 
-### 5. AI-assisted development guidance
+### 5. Guía para el desarrollo asistido por IA
 
-File: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
+Archivo: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 
-Provides repository-specific guidance for GitHub Copilot and AI-assisted coding: follow TypeScript strict mode and modular design; add tests for behavior changes; keep tests and builds passing; protect secrets and personal data; explain security-sensitive trade-offs; update documentation; and accurately report validations performed. These instructions guide AI behavior but do not replace automated enforcement or human review.
+Incluye pautas para GitHub Copilot y otras herramientas de programación asistida por IA: mantener TypeScript en modo estricto y un diseño modular; añadir pruebas cuando cambie el comportamiento; mantener las pruebas y la compilación funcionando; proteger secretos y datos personales; explicar decisiones sensibles para la seguridad; actualizar la documentación e informar con precisión qué validaciones se realizaron. Estas pautas orientan a la IA, pero no reemplazan los controles automatizados ni la revisión humana.
 
-### 6. Pull request and issue templates
+### 6. Plantillas para solicitudes de cambios e incidencias
 
-- [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) prompts contributors to document changes, validation, risk, rollout, and follow-up work.
-- [`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md) captures the problem, expected outcome, acceptance criteria, and security/operational considerations.
+- [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) pide documentar los cambios, las validaciones, los riesgos, la puesta en marcha y las tareas pendientes.
+- [`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md) recoge el problema, el resultado esperado, los criterios de aceptación y las consideraciones de seguridad y operación.
 
-### 7. Architecture and configuration documentation
+### 7. Arquitectura y configuración
 
-- [`docs/architecture.md`](docs/architecture.md) describes application components, request flow, and operational limitations.
-- [`tsconfig.json`](tsconfig.json) defines strict TypeScript compilation and the build output directory.
-- [`.env.example`](.env.example) documents the configurable `PORT` variable without real secrets.
-- [`.gitignore`](.gitignore) excludes dependencies, build output, coverage, and environment files from Git.
+- [`docs/architecture.md`](docs/architecture.md) describe los componentes, el flujo de solicitudes y las limitaciones operativas.
+- [`tsconfig.json`](tsconfig.json) define la compilación estricta de TypeScript y el directorio de salida.
+- [`.env.example`](.env.example) documenta la variable configurable `PORT` sin incluir secretos reales.
+- [`.gitignore`](.gitignore) excluye de Git las dependencias, los archivos compilados, los informes de cobertura y los archivos de entorno.
 
-### 8. Developer Experience (DevEx) metrics
+### 8. Indicadores de experiencia del desarrollador (DevEx)
 
-Definitions and collection guidance: [`docs/metrics.md`](docs/metrics.md). CSV capture files: [`metrics/metrics.csv`](metrics/metrics.csv) and [`metrics/metrics-data-dictionary.csv`](metrics/metrics-data-dictionary.csv).
+Definiciones y guía de medición: [`docs/metrics.md`](docs/metrics.md). Archivos CSV para registrar resultados: [`metrics/metrics.csv`](metrics/metrics.csv) y [`metrics/metrics-data-dictionary.csv`](metrics/metrics-data-dictionary.csv).
 
-| Indicator | Definition | Suggested pilot target |
+| Indicador | Definición | Objetivo inicial sugerido para el piloto |
 |---|---|---:|
-| Time to create service | Request start to repository and starter code ready | Median ≤ 15 min |
-| Time to first green CI | Repository creation to first successful CI after initial push | Median ≤ 10 min after first push |
-| Golden Path standards compliance | Required controls passed / required controls total × 100 | ≥ 90% in pilot; mandatory controls 100% before production |
-| First-run quality | Services whose tests and build pass on first CI run / services created × 100 | ≥ 80% in pilot |
-| Golden Path adoption | Eligible new services created from the template / all eligible new services × 100 | ≥ 70% after rollout stabilizes |
+| Tiempo para crear un servicio | Desde la solicitud hasta tener el repositorio y el código inicial listos | Mediana ≤ 15 min |
+| Tiempo hasta la primera integración continua exitosa | Desde la creación del repositorio hasta la primera ejecución exitosa de CI después del primer envío de código | Mediana ≤ 10 min después del primer envío |
+| Cumplimiento de estándares del Golden Path | Controles obligatorios aprobados / total de controles obligatorios × 100 | ≥ 90 % en el piloto; 100 % de controles obligatorios antes de producción |
+| Calidad en el primer intento | Servicios cuyas pruebas y compilación pasan en la primera ejecución de CI / servicios creados × 100 | ≥ 80 % en el piloto |
+| Adopción del Golden Path | Servicios nuevos elegibles creados desde la plantilla / total de servicios nuevos elegibles × 100 | ≥ 70 % cuando se estabilice el despliegue |
 
-**These targets are hypotheses for a classroom pilot, not measured outcomes or universal benchmarks.** Establish a baseline with the existing/manual process, compare equivalent runs, record failed attempts, and report sample size and median/p90 where possible. The CSV files are capture sheets; they do not automatically collect metrics.
+**Estos objetivos son hipótesis para un piloto educativo; no son resultados medidos ni referencias universales del sector.** Establece una línea base con el proceso manual actual, compara ejecuciones equivalentes, registra los intentos fallidos e informa el tamaño de la muestra y la mediana o el percentil 90 cuando sea posible. Los CSV sirven para registrar mediciones; no recopilan indicadores automáticamente.
 
-## Repository map
+## Estructura del repositorio
 
 ```text
 .
 ├── .github/
-│   ├── copilot-instructions.md       # AI coding guidance
-│   ├── PULL_REQUEST_TEMPLATE.md      # PR checklist
+│   ├── copilot-instructions.md       # pautas para la asistencia de IA
+│   ├── PULL_REQUEST_TEMPLATE.md      # lista de verificación de cambios
 │   ├── ISSUE_TEMPLATE/feature_request.md
 │   └── workflows/
-│       ├── ci.yml                    # tests + build
-│       └── codeql.yml                # static security analysis
+│       ├── ci.yml                    # pruebas y compilación
+│       └── codeql.yml                # análisis estático de seguridad
 ├── docs/
-│   ├── architecture.md               # architecture and limitations
-│   └── metrics.md                    # DevEx KPI definitions and protocol
+│   ├── architecture.md               # arquitectura y limitaciones
+│   └── metrics.md                    # definición y método de medición de indicadores
 ├── metrics/
-│   ├── metrics.csv                   # measurement capture sheet
-│   └── metrics-data-dictionary.csv   # CSV field definitions
+│   ├── metrics.csv                   # hoja de registro de mediciones
+│   └── metrics-data-dictionary.csv   # definición de campos del CSV
 ├── src/
-│   ├── app.ts                        # Express app and routes
-│   └── server.ts                     # process entry point
-├── tests/app.test.ts                 # HTTP tests
-├── .env.example                      # example configuration
+│   ├── app.ts                        # aplicación Express y rutas
+│   └── server.ts                     # punto de entrada del proceso
+├── tests/app.test.ts                 # pruebas HTTP
+├── .env.example                      # configuración de ejemplo
 ├── .gitignore
-├── package.json                      # scripts and dependencies
-├── tsconfig.json                     # TypeScript settings
+├── package.json                      # scripts y dependencias
+├── tsconfig.json                     # configuración de TypeScript
 └── README.md
 ```
 
-## Run the Golden Path locally
+## Ejecutar el Golden Path en local
 
-### Prerequisites
+### Requisitos previos
 
-- Node.js 22 or newer and npm
+- Node.js 22 o superior y npm
 - Git
-- Optional: VS Code and GitHub Copilot
+- Opcional: VS Code y GitHub Copilot
 
-### Install and validate
+### Instalar y validar
 
 ```bash
 git clone https://github.com/aldo2510/ai-platform-golden-path.git
@@ -127,41 +127,41 @@ npm run build
 npm start
 ```
 
-By default, the API listens on port `3000`. Try it in another terminal:
+Por defecto, la API escucha en el puerto `3000`. Prueba los endpoints desde otra terminal:
 
 ```bash
 curl http://localhost:3000/health
 curl http://localhost:3000/customers
 ```
 
-For local development with automatic reload, run `npm run dev`. Set a different port with `PORT=3001 npm run dev`.
+Para desarrollar con recarga automática, ejecuta `npm run dev`. Puedes cambiar el puerto con `PORT=3001 npm run dev`.
 
-## Use this repository as a GitHub template
+## Usar este repositorio como plantilla de GitHub
 
-1. Open the repository's **Settings**.
-2. Enable **Template repository**.
-3. For a new service, click **Use this template** and create a new repository.
-4. Update service naming, API routes, owners, documentation, and tests.
-5. Configure branch protection or organization rulesets to require pull requests, reviews, and successful CI checks.
-6. Confirm Actions permissions and CodeQL availability under your organization's policies.
-7. Add production-specific security, observability, deployment, and runtime controls as needed.
+1. Abre **Settings** (Configuración) del repositorio.
+2. Activa **Template repository** (Repositorio de plantilla).
+3. Para crear un servicio, pulsa **Use this template** (Usar esta plantilla) y crea un repositorio nuevo.
+4. Actualiza el nombre del servicio, las rutas de la API, los responsables, la documentación y las pruebas.
+5. Configura la protección de ramas o las reglas de la organización para exigir solicitudes de cambios, revisiones y controles de CI exitosos.
+6. Verifica los permisos de GitHub Actions y la disponibilidad de CodeQL según las políticas de tu organización.
+7. Añade los controles de seguridad, observabilidad, despliegue y ejecución necesarios para producción.
 
-## Suggested lab exercise
+## Ejercicio de laboratorio sugerido
 
-1. Run the sample API locally and execute tests/build.
-2. Create a repository from the template.
-3. Add a new endpoint and tests, using Copilot instructions as guardrails.
-4. Open a pull request and review the PR checklist and CI result.
-5. Inspect CodeQL and discuss what it detects and what it cannot guarantee.
-6. Measure manual service creation and template-based creation using the CSV sheets.
-7. Compare the five DevEx indicators and present findings with sample size and limitations.
+1. Ejecuta la API localmente y corre las pruebas y la compilación.
+2. Crea un repositorio a partir de la plantilla.
+3. Añade un endpoint y sus pruebas, usando las instrucciones de Copilot como guía.
+4. Abre una solicitud de cambios y revisa la lista de verificación y el resultado de CI.
+5. Inspecciona CodeQL y debate qué detecta y qué no puede garantizar.
+6. Mide la creación manual de un servicio y la creación mediante la plantilla usando los archivos CSV.
+7. Compara los cinco indicadores de DevEx y presenta los resultados, indicando el tamaño de la muestra y sus limitaciones.
 
-## Known limitations and production checklist
+## Limitaciones conocidas y lista de preparación para producción
 
-This template intentionally stays small. Before production use, consider database persistence and validation; authentication, authorization, rate limiting, and threat modeling; structured logs, metrics, tracing, health checks, and alerting; dependency/secret/container/infrastructure scanning; pinned GitHub Actions and supply-chain controls; branch protection, CODEOWNERS, reviews, and least privilege; deployment environments, approvals, rollback, and release strategy; and runbooks, SLOs, and service ownership.
+Esta plantilla se mantiene intencionalmente sencilla. Antes de usarla en producción, considera añadir persistencia y validación de datos; autenticación, autorización, limitación de solicitudes y modelado de amenazas; registros estructurados, métricas, trazas, comprobaciones de salud y alertas; análisis de dependencias, secretos, contenedores e infraestructura; acciones de GitHub fijadas a SHA completos y controles de cadena de suministro; protección de ramas, CODEOWNERS, revisiones y privilegios mínimos; entornos de despliegue, aprobaciones, reversión y estrategia de liberación; además de manuales operativos, objetivos de nivel de servicio (SLO) y responsables del servicio.
 
-A passing build, tests, or CodeQL analysis does not by itself certify production readiness.
+Que la compilación, las pruebas o el análisis de CodeQL finalicen correctamente no certifica por sí solo que el servicio esté listo para producción.
 
-## License
+## Licencia
 
-No license is included in this starter. Add the license approved for your project before redistributing it.
+Esta plantilla no incluye una licencia. Añade la licencia aprobada para tu proyecto antes de redistribuirla.
