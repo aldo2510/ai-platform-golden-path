@@ -1,4 +1,4 @@
-campo,descripción,formato_o_valores
+field,description,format_or_values
 record_id,Identificador único de la fila de medición,Entero
 service_name,Nombre del servicio o identificador de la ejecución del laboratorio,Texto
 approach,Método de creación,manual o golden-path
