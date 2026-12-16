@@ -1,14 +1,14 @@
-## What changed?
-<!-- Briefly describe the change and why it is needed. -->
+## ¿Qué cambió?
+<!-- Describe brevemente el cambio y por qué es necesario. -->
 
-## Validation
-- [ ] `npm ci`
+## Validación
+- [ ] `npm install`
 - [ ] `npm test`
 - [ ] `npm run build`
-- [ ] Documentation updated if needed
-- [ ] No secrets or sensitive data added
+- [ ] Se actualizó la documentación cuando fue necesario
+- [ ] No se añadieron secretos ni datos sensibles
 
-## Risk and rollout
-- Risk level: low / medium / high
-- Rollback approach:
-- Follow-up work:
+## Riesgos y puesta en marcha
+- Nivel de riesgo: bajo / medio / alto
+- Plan de reversión:
+- Tareas pendientes:
