@@ -1,20 +1,20 @@
 ---
-name: Feature request
-about: Propose a capability or improvement
+name: Solicitud de funcionalidad
+about: Proponer una capacidad o mejora
 title: "feat: "
 labels: enhancement
 assignees: ""
 ---
 
-## Problem
-What problem are we solving?
+## Problema
+¿Qué problema queremos resolver?
 
-## Expected outcome
-What should happen when this is complete?
+## Resultado esperado
+¿Qué debería ocurrir cuando se complete el trabajo?
 
-## Acceptance criteria
+## Criterios de aceptación
 - [ ]
 - [ ]
 
-## Security, privacy, and operational considerations
-What could go wrong? What telemetry or documentation is needed?
+## Consideraciones de seguridad, privacidad y operación
+¿Qué podría salir mal? ¿Qué telemetría o documentación se necesita?
