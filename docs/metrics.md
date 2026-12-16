@@ -1,37 +1,42 @@
-# Golden Path — Developer Experience indicators
+# Golden Path — indicadores de experiencia del desarrollador (DevEx)
 
-## Measurement principle
-Capture a baseline for the existing/manual process, then capture the same events for services created from the Golden Path. Compare equivalent service types and report sample size, median, and p90 where possible. Targets below are suggested starting hypotheses for a classroom pilot, not universal industry benchmarks.
+## Principio de medición
 
-## KPI definitions
+Registra una línea base del proceso manual o existente y luego registra los mismos eventos para los servicios creados desde el Golden Path. Compara tipos de servicios equivalentes e informa el tamaño de la muestra, la mediana y el percentil 90 (p90) cuando sea posible. Los objetivos siguientes son hipótesis iniciales para un piloto educativo, no referencias universales del sector.
 
-| KPI | Definition / formula | Data source | Initial target (pilot) |
+## Definición de indicadores clave (KPI)
+
+| Indicador | Definición / fórmula | Fuente de datos | Objetivo inicial (piloto) |
 |---|---|---|---|
-| Time to create service | `repository_ready_at - request_started_at`, in minutes. Define “ready” as repository created, starter code present, and README available. | Timestamped lab log / repository events | Median <= 15 min |
-| Time to first green CI | `first_successful_ci_at - repository_created_at`, in minutes | GitHub Actions workflow runs | Median <= 10 min after first push |
-| Golden Path standards compliance | `required_controls_passed / required_controls_total * 100` per repository; report average and number of repos at 100% | Checklist or automated policy checks | >= 90% in pilot; 100% for mandatory controls before production |
-| Initial quality / first-pass success | `services with tests AND build passing on first CI run / services created * 100` | First CI run per generated repository | >= 80% in pilot |
-| Golden Path adoption | `new eligible services created from template / all new eligible services * 100` over period | Template usage / service catalog | >= 70% after rollout stabilizes |
+| Tiempo para crear un servicio | `repository_ready_at - request_started_at`, en minutos. Se considera “listo” cuando el repositorio existe y contiene el código inicial y el README. | Registro de laboratorio con marcas de tiempo / eventos del repositorio | Mediana ≤ 15 min |
+| Tiempo hasta la primera CI exitosa | `first_successful_ci_at - repository_created_at`, en minutos | Ejecuciones de GitHub Actions | Mediana ≤ 10 min después del primer envío |
+| Cumplimiento de estándares del Golden Path | `required_controls_passed / required_controls_total * 100` por repositorio; informar el promedio y la cantidad de repositorios con 100 % | Lista de verificación o controles de políticas automatizados | ≥ 90 % en el piloto; 100 % de controles obligatorios antes de producción |
+| Calidad inicial / éxito al primer intento | `servicios con pruebas Y compilación correctas en la primera ejecución de CI / servicios creados * 100` | Primera ejecución de CI de cada repositorio generado | ≥ 80 % en el piloto |
+| Adopción del Golden Path | `servicios nuevos elegibles creados desde la plantilla / todos los servicios nuevos elegibles * 100` durante el periodo | Uso de la plantilla / catálogo de servicios | ≥ 70 % cuando se estabilice el despliegue |
 
-## Measurement rules
-1. Agree on start/end event definitions before the lab.
-2. Record every attempt, including failures; do not omit unsuccessful runs.
-3. Use the same inclusion rules for baseline and Golden Path.
-4. Separate human time from elapsed time if the lab includes waiting for reviews or runners.
-5. Report sample size (`n`) and median; avoid strong claims from tiny samples.
-6. Do not collect source code, prompts, or personal data to calculate these metrics.
+## Reglas de medición
 
-## Pilot protocol
-- Run at least 3 manual creations and 3 template-based creations if class size permits.
-- Capture the five KPIs in `metrics/metrics.csv`.
-- Compare baseline vs Golden Path and explain any trade-offs.
-- If automation is not available for a metric, record it manually and mark the collection method.
+1. Acordar las definiciones de los eventos de inicio y fin antes del laboratorio.
+2. Registrar todos los intentos, incluidos los fallidos; no omitir ejecuciones sin éxito.
+3. Aplicar las mismas reglas de inclusión a la línea base y al Golden Path.
+4. Separar el tiempo de trabajo humano del tiempo transcurrido si hay esperas por revisiones o ejecutores.
+5. Informar el tamaño de la muestra (`n`) y la mediana; evitar conclusiones contundentes con muestras pequeñas.
+6. No recopilar código fuente, instrucciones enviadas a la IA ni datos personales para calcular estos indicadores.
 
-## Suggested additional metrics
-- PR cycle time: PR opened to merged.
-- CI failure rate: failed CI runs / all CI runs.
-- Deployment frequency and change failure rate once deployment is added.
-- Developer satisfaction: short, anonymous 1–5 pulse survey.
+## Protocolo del piloto
 
-## Important
-The starter workflows validate tests/build and run CodeQL. A passing pipeline does not certify production readiness. Standards compliance should be backed by explicit, version-controlled controls and organization rulesets.
+- Si el tamaño de la clase lo permite, realizar al menos 3 creaciones manuales y 3 con la plantilla.
+- Registrar los cinco indicadores en `metrics/metrics.csv`.
+- Comparar la línea base con el Golden Path y explicar las ventajas y desventajas observadas.
+- Si no existe automatización para un indicador, registrarlo manualmente e indicar el método de recopilación.
+
+## Otros indicadores sugeridos
+
+- Tiempo de ciclo de una solicitud de cambios: desde que se abre hasta que se integra.
+- Tasa de fallos de CI: ejecuciones de CI fallidas / total de ejecuciones de CI.
+- Frecuencia de despliegue y tasa de fallos de cambios, una vez incorporado el despliegue.
+- Satisfacción del desarrollador: encuesta breve y anónima de 1 a 5.
+
+## Importante
+
+Los flujos incluidos validan las pruebas y la compilación y ejecutan CodeQL. Que el flujo termine correctamente no certifica que el servicio esté listo para producción. El cumplimiento de estándares debe basarse en controles explícitos, versionados y respaldados por las reglas de la organización.
