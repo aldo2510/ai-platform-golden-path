@@ -1,0 +1,15 @@
+field,description,format_or_values
+record_id,Unique measurement row identifier,Integer
+service_name,Service or lab run identifier,Text
+approach,Creation method,manual or golden-path
+request_started_at,When the request to create a service began,ISO-8601 timestamp
+repository_created_at,When the GitHub repository was created,ISO-8601 timestamp
+repository_ready_at,When repository starter code and README were ready,ISO-8601 timestamp
+first_ci_started_at,Timestamp of first CI run start,ISO-8601 timestamp
+first_successful_ci_at,Timestamp of first successful CI run,ISO-8601 timestamp
+required_controls_passed,Number of required standards checks passed,Integer
+required_controls_total,Total number of required standards checks,Integer
+tests_passed_first_ci,Whether tests passed in the first CI run,true or false
+build_passed_first_ci,Whether build passed in the first CI run,true or false
+created_from_template,Whether service came from the Golden Path template,true or false
+notes,Context or explanation,Text
