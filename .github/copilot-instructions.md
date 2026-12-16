@@ -1,28 +1,28 @@
-# Repository instructions for GitHub Copilot
+# Instrucciones del repositorio para GitHub Copilot
 
-## Architecture
-- Use TypeScript strict mode.
-- Keep HTTP wiring separate from business logic and data access.
-- Prefer small, cohesive modules and explicit types.
-- Do not add a database, framework, or dependency unless the task requires it.
+## Arquitectura
+- Utiliza TypeScript en modo estricto.
+- Mantén separadas la configuración HTTP, la lógica de negocio y el acceso a datos.
+- Prefiere módulos pequeños, cohesionados y con tipos explícitos.
+- No añadas una base de datos, un framework o una dependencia salvo que la tarea lo requiera.
 
-## Quality
-- Add or update tests for every behavior change.
-- Include positive, negative, and boundary cases where applicable.
-- Keep `npm test` and `npm run build` passing.
-- Use consistent error response shapes and appropriate HTTP status codes.
+## Calidad
+- Añade o actualiza pruebas para cada cambio de comportamiento.
+- Cuando corresponda, incluye casos positivos, negativos y de límites.
+- Mantén exitosos `npm test` y `npm run build`.
+- Utiliza respuestas de error consistentes y códigos de estado HTTP apropiados.
 
-## Security
-- Never hard-code, print, or commit credentials, tokens, personal data, or secrets.
-- Validate untrusted input and avoid unsafe dynamic execution.
-- Do not disable or bypass security controls to make a workflow pass.
-- Explain security-sensitive trade-offs and request human review when needed.
+## Seguridad
+- Nunca incluyas, imprimas ni confirmes en el repositorio credenciales, tokens, datos personales o secretos.
+- Valida las entradas no confiables y evita la ejecución dinámica insegura.
+- No desactives ni eludas controles de seguridad para hacer que un flujo pase.
+- Explica las decisiones que afecten la seguridad y solicita revisión humana cuando sea necesario.
 
-## Documentation
-- Update README.md when commands, endpoints, configuration, or behavior change.
-- Update docs/architecture.md for material architecture changes.
-- Document environment variables in `.env.example`; never put real values there.
+## Documentación
+- Actualiza README.md cuando cambien comandos, endpoints, configuración o comportamiento.
+- Actualiza docs/architecture.md si hay cambios importantes en la arquitectura.
+- Documenta las variables de entorno en `.env.example`; nunca pongas allí valores reales.
 
-## Pull requests
-- Summarize the problem, solution, testing performed, risks, and follow-up work.
-- Do not claim tests passed unless they were actually run.
+## Solicitudes de cambios
+- Resume el problema, la solución, las pruebas realizadas, los riesgos y las tareas pendientes.
+- No afirmes que las pruebas pasaron si realmente no se ejecutaron.
