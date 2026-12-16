@@ -146,15 +146,145 @@ Para desarrollar con recarga automática, ejecuta `npm run dev`. Puedes cambiar 
 6. Verifica los permisos de GitHub Actions y la disponibilidad de CodeQL según las políticas de tu organización.
 7. Añade los controles de seguridad, observabilidad, despliegue y ejecución necesarios para producción.
 
-## Ejercicio de laboratorio sugerido
+## Laboratorio práctico: crear un microservicio desde el Golden Path usando GitHub Copilot
 
-1. Ejecuta la API localmente y corre las pruebas y la compilación.
-2. Crea un repositorio a partir de la plantilla.
-3. Añade un endpoint y sus pruebas, usando las instrucciones de Copilot como guía.
-4. Abre una solicitud de cambios y revisa la lista de verificación y el resultado de CI.
-5. Inspecciona CodeQL y debate qué detecta y qué no puede garantizar.
-6. Mide la creación manual de un servicio y la creación mediante la plantilla usando los archivos CSV.
-7. Compara los cinco indicadores de DevEx y presenta los resultados, indicando el tamaño de la muestra y sus limitaciones.
+### Objetivo
+
+Crear un microservicio nuevo a partir de esta plantilla, personalizarlo con **GitHub Copilot**, añadir una funcionalidad con pruebas automatizadas y validar el resultado mediante GitHub Actions y CodeQL. Al final, cada participante tendrá un repositorio propio y podrá explicar cómo el Golden Path reduce tareas repetitivas sin reemplazar la revisión del desarrollador.
+
+**Duración sugerida:** 90–120 minutos.  
+**Modalidad:** individual o en parejas.  
+**Requisitos:** cuenta de GitHub, acceso a GitHub Copilot, Node.js 22 o superior, Git y un editor como VS Code.
+
+### Fase 1. Crear un repositorio desde la plantilla (10 min)
+
+1. Abre el repositorio [ai-platform-golden-path](https://github.com/aldo2510/ai-platform-golden-path).
+2. Si aparece la opción **Use this template** (Usar esta plantilla), selecciónala y luego elige **Create a new repository** (Crear un repositorio nuevo).
+3. Si no aparece esa opción, el propietario del repositorio debe activar **Settings → General → Template repository**. Como alternativa para el laboratorio, puedes usar **Fork** o clonar el repositorio y publicar una copia propia.
+4. Crea un repositorio con un nombre como `customer-api-<tu-equipo>`. Elige si será público o privado según las reglas del curso.
+5. Clona tu nuevo repositorio y entra en la carpeta:
+
+```bash
+git clone https://github.com/<tu-usuario>/customer-api-<tu-equipo>.git
+cd customer-api-<tu-equipo>
+npm install
+npm test
+npm run build
+```
+
+**Punto de control:** las pruebas y la compilación deben pasar antes de modificar el código. Si fallan, revisa la salida y resuelve el problema antes de continuar.
+
+### Fase 2. Abrir el proyecto y orientar a Copilot (10 min)
+
+1. Abre la carpeta del repositorio en VS Code.
+2. Verifica que GitHub Copilot esté habilitado y que el archivo `.github/copilot-instructions.md` esté presente.
+3. Abre el archivo de instrucciones y revisa sus reglas de arquitectura, calidad, seguridad y documentación.
+4. Abre Copilot Chat y envíale este prompt:
+
+```text
+Analiza este repositorio y explícame su arquitectura, sus endpoints, cómo se ejecutan las pruebas y cómo funciona el flujo de CI.
+No modifiques archivos todavía. Señala también las limitaciones de seguridad y qué no debería considerarse listo para producción.
+```
+
+Lee y evalúa la respuesta de Copilot. No aceptes recomendaciones automáticamente: contrástalas con el código y la documentación del repositorio.
+
+### Fase 3. Añadir una funcionalidad con Copilot (25 min)
+
+El reto consiste en añadir `GET /customers/:id`, que devuelve un cliente por su identificador.
+
+Copia este prompt en Copilot Chat:
+
+```text
+Quiero implementar GET /customers/:id en esta API TypeScript/Express.
+Primero inspecciona el código y propón un plan breve, sin editar archivos.
+Requisitos:
+- Si el cliente existe, devuelve HTTP 200 y el cliente en JSON.
+- Si el identificador tiene un formato inválido, devuelve HTTP 400 con el formato de error coherente con el proyecto.
+- Si el identificador es válido pero el cliente no existe, devuelve HTTP 404.
+- Añade pruebas automatizadas para los tres casos.
+- Conserva TypeScript en modo estricto y evita dependencias nuevas si no son necesarias.
+- Actualiza el README con el endpoint.
+- No agregues datos personales reales ni secretos.
+Después de mostrar el plan, espera mi aprobación antes de modificar archivos.
+```
+
+Cuando Copilot presente el plan:
+
+1. Revisa si contempla ruta, validación, respuestas HTTP, pruebas y documentación.
+2. Aprueba o ajusta el plan y pide que implemente los cambios.
+3. Revisa cada archivo modificado y el diff; asegúrate de entender la solución.
+4. Ejecuta las pruebas y la compilación:
+
+```bash
+npm test
+npm run build
+```
+
+Si algo falla, comparte con Copilot el error exacto y pídele que explique la causa y proponga una corrección. Revisa la corrección antes de aceptarla.
+
+### Fase 4. Trabajar con Git y abrir una solicitud de cambios (15 min)
+
+Crea una rama para el cambio, guarda los archivos y publica la rama:
+
+```bash
+git checkout -b feat/customer-by-id
+git status
+git diff
+git add .
+git commit -m "feat: agregar consulta de cliente por id"
+git push -u origin feat/customer-by-id
+```
+
+Abre una **Pull Request** hacia `main`. Usa la plantilla del repositorio para documentar:
+
+- Qué problema resuelve el cambio.
+- Qué archivos y comportamientos se modificaron.
+- Qué pruebas ejecutaste y cuáles fueron sus resultados.
+- Qué riesgos o limitaciones identificaste.
+
+No declares que una prueba pasó si no la ejecutaste. Verifica que GitHub Actions ejecute CI y revisa los registros si falla. Si el repositorio exige ramas protegidas, sigue las reglas configuradas.
+
+### Fase 5. Revisar calidad y seguridad (15 min)
+
+1. Confirma que las pruebas cubren éxito, identificador inválido y cliente inexistente.
+2. Revisa el resultado de CI: instalación de dependencias, pruebas y compilación.
+3. Inspecciona los resultados de CodeQL, si está disponible para tu repositorio y plan.
+4. Pide a Copilot una revisión enfocada en posibles errores de validación, filtración de datos, manejo de errores y pruebas faltantes.
+5. Contrasta sus observaciones con el código. Copilot puede equivocarse y CodeQL no detecta todas las vulnerabilidades.
+
+**Criterio de aceptación:** el cambio está documentado, las pruebas y la compilación pasan, la solicitud de cambios tiene una descripción clara y no se han incorporado secretos ni datos personales reales.
+
+### Fase 6. Medir el valor del Golden Path (15 min)
+
+Registra los tiempos y resultados en [`metrics/metrics.csv`](metrics/metrics.csv). Para que la comparación tenga sentido, define los mismos eventos de inicio y fin para el proceso manual y el basado en plantilla.
+
+Como mínimo, registra:
+
+- Tiempo desde que comienzas hasta que el repositorio y el código inicial están listos.
+- Tiempo desde la creación del repositorio hasta la primera ejecución exitosa de CI.
+- Si las pruebas y la compilación pasaron en el primer intento.
+- Cantidad de controles obligatorios aprobados sobre el total revisado.
+- Si el servicio se creó desde la plantilla.
+
+No inventes mediciones ni uses los objetivos sugeridos como si fueran resultados reales. Si solo hay una persona o una ejecución, indícalo como muestra pequeña.
+
+### Entregables del participante
+
+- [ ] Repositorio nuevo creado a partir del Golden Path o mediante el método alternativo acordado.
+- [ ] Funcionalidad `GET /customers/:id` implementada con GitHub Copilot.
+- [ ] Pruebas automatizadas para los casos de éxito, entrada inválida y cliente inexistente.
+- [ ] Compilación y pruebas locales ejecutadas.
+- [ ] Pull Request con resumen, validaciones y riesgos.
+- [ ] Resultado de CI revisado y resultado de CodeQL inspeccionado cuando esté disponible.
+- [ ] Indicadores DevEx registrados con datos reales y limitaciones documentadas.
+
+### Preguntas para la discusión
+
+1. ¿Qué tareas repetitivas evitó el Golden Path?
+2. ¿Qué instrucciones de Copilot ayudaron a mantener la calidad y cuáles fueron insuficientes?
+3. ¿Qué errores o supuestos de la IA tuvo que detectar el desarrollador?
+4. ¿Qué controles son automáticos y cuáles siguen dependiendo de revisión humana?
+5. ¿Qué datos adicionales hacen falta para afirmar que el Golden Path mejora el tiempo de entrega o la calidad?
 
 ## Limitaciones conocidas y lista de preparación para producción
 
