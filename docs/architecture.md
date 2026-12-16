@@ -1,21 +1,25 @@
-# Architecture — customer-api
+# Arquitectura — customer-api
 
-## Context
-A small REST API starter used to demonstrate an opinionated developer path.
+## Contexto
 
-## Components
-- `src/app.ts`: Express application, routes, and sample in-memory data.
-- `src/server.ts`: process entry point, port validation, and HTTP listener.
-- `tests/app.test.ts`: route-level tests using Supertest and Vitest.
-- `.github/workflows/ci.yml`: repeatable validation on pushes and pull requests.
-- `.github/workflows/codeql.yml`: scheduled and change-triggered static analysis.
-- `.github/copilot-instructions.md`: repository-specific AI assistance guidance.
+API REST pequeña que sirve como plantilla para demostrar un camino de desarrollo estandarizado y recomendado (*Golden Path*).
 
-## Request flow
-Client -> Express route -> in-memory sample data -> JSON response.
+## Componentes
 
-## Operational notes
-- `GET /health` is a basic process/application health endpoint, not a full dependency readiness check.
-- Data is in memory and resets on process restart.
-- No authentication, database, rate limiting, or deployment configuration is included.
-- Add structured logs, metrics, tracing, readiness checks, and secrets management before production use.
+- `src/app.ts`: aplicación Express, rutas y datos de ejemplo en memoria.
+- `src/server.ts`: punto de entrada del proceso, validación del puerto y servidor HTTP.
+- `tests/app.test.ts`: pruebas de las rutas con Supertest y Vitest.
+- `.github/workflows/ci.yml`: validación repetible al enviar cambios y abrir solicitudes de cambios.
+- `.github/workflows/codeql.yml`: análisis estático programado y activado por cambios.
+- `.github/copilot-instructions.md`: instrucciones para la asistencia de IA específicas del repositorio.
+
+## Flujo de una solicitud
+
+Cliente → ruta de Express → datos de ejemplo en memoria → respuesta JSON.
+
+## Consideraciones operativas
+
+- `GET /health` comprueba de forma básica el estado de la aplicación; no verifica la disponibilidad de todas sus dependencias.
+- Los datos se almacenan en memoria y se pierden al reiniciar el proceso.
+- No se incluyen autenticación, base de datos, limitación de solicitudes ni configuración de despliegue.
+- Antes de usar el servicio en producción, añade registros estructurados, métricas, trazas, comprobaciones de disponibilidad y gestión de secretos.
